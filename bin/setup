@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "fileutils"
+require "rbconfig"
+require "securerandom"
+
+root = File.expand_path("..", __dir__)
+env_path = File.join(root, ".env")
+example_path = File.join(root, ".env.example")
+
+unless File.file?(env_path)
+  FileUtils.cp(example_path, env_path)
+  puts "Created .env from .env.example"
+end
+
+contents = File.read(env_path, encoding: "UTF-8")
+placeholder = "replace_with_a_long_random_value"
+if contents.include?(placeholder)
+  File.write(env_path, contents.sub(placeholder, SecureRandom.hex(64)), encoding: "UTF-8")
+  puts "Generated SECRET_KEY_BASE in .env"
+end
+
+Dir.chdir(root) do
+  abort "bundle install failed. Install Bundler with: gem install bundler" unless system(RbConfig.ruby, "-S", "bundle", "install")
+  cert = File.join(root, "certs", "localhost.pem")
+  key = File.join(root, "certs", "localhost-key.pem")
+  unless File.file?(cert) && File.file?(key)
+    abort "Certificate generation failed." unless system(RbConfig.ruby, "scripts/generate_cert.rb")
+  end
+  abort "Project preflight failed." unless system(RbConfig.ruby, "scripts/check_project.rb")
+end
+
+puts
+puts "Setup completed. Update the CyberSource credentials in .env, trust certs/localhost.pem, then run:"
+puts "  ruby bin/https"

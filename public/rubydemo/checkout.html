@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Checkout | Unified Checkout Rails Demo</title>
+  <link rel="stylesheet" href="/rubydemo/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/rubydemo" aria-label="Unified Checkout Rails Demo home"><span class="brand-mark" aria-hidden="true">UC</span><span><strong>Unified Checkout</strong><small>Rails API demo</small></span></a>
+    <span class="header-status"><i></i> Local HTTPS enabled</span>
+  </header>
+
+  <main id="checkoutPage" class="page-shell checkout-page">
+    <section class="checkout-intro"><div><p class="eyebrow">Unified Checkout</p><h1>One moment while we secure your payment.</h1><p>The hosted payment experience starts automatically with the display mode selected on the Capture Context page.</p></div><a href="/rubydemo" class="back-link">← Create another Capture Context</a></section>
+    <ol class="stepper checkout-stepper" aria-label="Checkout progress"><li class="step complete"><b>✓</b><span>Capture Context</span></li><li class="step-line active"></li><li class="step active"><b>2</b><span>Checkout</span></li><li class="step-line"></li><li class="step"><b>3</b><span>Result</span></li></ol>
+
+    <section class="checkout-grid">
+      <aside class="surface order-surface">
+        <div class="surface-heading compact-heading"><div><p class="eyebrow">Order summary</p><h2>Demo purchase</h2></div><span class="state-pill neutral">Sandbox</span></div>
+        <div class="event-ticket"><div class="ticket-art" aria-hidden="true">UC</div><div><b>Unified Checkout sample</b><small>Secure hosted payment demonstration</small></div></div>
+        <dl class="price-list"><div><dt>Secure payment flow</dt><dd id="ticketAmount">—</dd></div><div class="price-total"><dt>Total</dt><dd id="totalAmount">—</dd></div></dl>
+        <div class="order-note"><b aria-hidden="true">⌁</b><p>Card data is handled by CyberSource’s hosted experience, not by this Rails application.</p></div>
+      </aside>
+
+      <section class="surface payment-surface">
+        <div class="surface-heading payment-heading"><div><p class="eyebrow">Secure payment</p><h2>Available payment methods</h2><p id="paymentStatus" class="payment-status">Preparing your protected payment experience…</p></div><span id="modeBadge" class="state-pill neutral">Loading</span></div>
+        <section id="ucContainer" class="uc-section" aria-live="polite" aria-busy="true"><div class="uc-section-header"><div><p class="eyebrow">CyberSource Unified Checkout</p><h3>Payment selection</h3></div><span id="ucState" class="loading-chip working">Starting</span></div><div id="ucMount" class="uc-mount"><div class="uc-placeholder"><span class="spinner" aria-hidden="true"></span><p>Starting secure payment methods…</p><small>This may take a moment.</small></div></div></section>
+        <details class="checkout-log"><summary>Developer log</summary><pre id="ucScriptLog"></pre></details>
+      </section>
+    </section>
+  </main>
+  <script src="/rubydemo/assets/checkout.js" defer></script>
+</body>
+</html>

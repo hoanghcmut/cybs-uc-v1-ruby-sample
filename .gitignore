@@ -1,0 +1,8 @@
+/.env
+/certs/*.pem
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/.bundle
+/vendor/bundle

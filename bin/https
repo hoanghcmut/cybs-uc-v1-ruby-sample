@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "rbconfig"
+
+root = File.expand_path("..", __dir__)
+require File.join(root, "config", "simple_env")
+SimpleEnv.load(File.join(root, ".env"))
+
+cert_path = File.join(root, "certs", "localhost.pem")
+key_path = File.join(root, "certs", "localhost-key.pem")
+unless File.file?(cert_path) && File.file?(key_path)
+  abort "Missing local HTTPS certificate. Run: ruby scripts/generate_cert.rb"
+end
+
+port = ENV.fetch("HTTPS_PORT", "9999")
+puts "Starting HTTPS-only Puma at https://localhost:#{port}/rubydemo"
+puts "Press Ctrl+C to stop. Windows SIGUSR warnings can be ignored."
+
+Dir.chdir(root) do
+  exec(
+    { "RAILS_ENV" => ENV.fetch("RAILS_ENV", "development") },
+    RbConfig.ruby, "-S", "bundle", "exec", "puma", "-C", "config/puma.rb"
+  )
+end

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Capture Context | Unified Checkout Rails Demo</title>
+  <link rel="stylesheet" href="/rubydemo/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/rubydemo" aria-label="Unified Checkout Rails Demo home">
+      <span class="brand-mark" aria-hidden="true">UC</span>
+      <span><strong>Unified Checkout</strong><small>Rails API demo</small></span>
+    </a>
+    <span class="header-status"><i></i> Local HTTPS enabled</span>
+  </header>
+
+  <main id="builderPage" class="page-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Capture Context v1 · Ruby on Rails</p>
+        <h1>Start a polished checkout from a signed server request.</h1>
+        <p>Create the Capture Context, choose its display mode, and hand the secure payment interface to Unified Checkout on the next page.</p>
+        <div class="origin-banner"><span aria-hidden="true">⌁</span><div><small>Browser origin</small><strong id="appOrigin">Loading…</strong></div></div>
+      </div>
+      <ol class="stepper" aria-label="Checkout setup progress">
+        <li class="step active"><b>1</b><span>Capture Context</span></li><li class="step-line"></li>
+        <li class="step"><b>2</b><span>Checkout</span></li><li class="step-line"></li>
+        <li class="step"><b>3</b><span>Result</span></li>
+      </ol>
+    </section>
+
+    <section class="builder-grid">
+      <section class="surface builder-surface">
+        <div class="surface-heading">
+          <div><p class="eyebrow">Presentation</p><h2>Where should payment appear?</h2><p>The selected mode is saved with this checkout record for the current browser tab.</p></div>
+          <span id="jsonState" class="state-pill neutral">Loading</span>
+        </div>
+
+        <fieldset class="mode-options" aria-label="Unified Checkout display mode">
+          <label class="mode-option-card is-selected"><input type="radio" name="uc-display-mode" value="SIDEBAR" checked><span class="mode-icon sidebar-icon" aria-hidden="true"><i></i><i></i></span><span><b>Sidebar</b><small>Payment selection opens in the hosted checkout panel.</small></span></label>
+          <label class="mode-option-card"><input type="radio" name="uc-display-mode" value="EMBEDDED"><span class="mode-icon embedded-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Embedded</b><small>Payment selection and payment screen remain in this page.</small></span></label>
+        </fieldset>
+
+        <div class="divider"></div>
+        <div class="surface-heading compact-heading"><div><p class="eyebrow">Request payload</p><h2>Capture Context details</h2></div><button id="restoreTemplateButton" class="text-button" type="button">Restore template</button></div>
+        <p class="field-help">Keep <code>targetOrigins</code> as the origin only. The expected value is <code id="originHint">https://localhost:9999</code>, without <code>/rubydemo</code>.</p>
+        <textarea id="payloadBox" class="payload-editor" aria-label="Capture Context JSON" spellcheck="false"></textarea>
+        <div class="action-row"><p id="builderMessage" class="inline-message" aria-live="polite"></p><button id="generateButton" class="primary-button" type="button"><span>Create Capture Context</span><i class="button-spinner" aria-hidden="true"></i></button></div>
+      </section>
+
+      <aside class="surface readiness-surface">
+        <p class="eyebrow">Flow overview</p><h2>A checkout with no redundant merchant click.</h2>
+        <ul class="check-list">
+          <li><i>✓</i><span><b>Server-side signing</b><small>Rails signs and sends the Capture Context request.</small></span></li>
+          <li><i>✓</i><span><b>Mode is retained</b><small>Sidebar or Embedded moves to checkout with the opaque session key.</small></span></li>
+          <li><i>✓</i><span><b>Automatic mount</b><small>Unified Checkout starts immediately after navigation.</small></span></li>
+          <li><i>✓</i><span><b>In-place result</b><small>The payment mount becomes the payment-result card.</small></span></li>
+        </ul>
+        <div class="security-note"><b aria-hidden="true">⌁</b><p>Merchant credentials remain on the Rails server. Never expose <code>CYBS_SHARED_SECRET</code> in browser JavaScript.</p></div>
+      </aside>
+    </section>
+
+    <section id="sessionResult" class="surface result-surface" hidden>
+      <div class="result-summary"><div class="result-icon" aria-hidden="true">✓</div><div><p class="eyebrow">Capture Context created</p><h2>Opening Checkout…</h2><p id="sessionSummary">The secure payment page will open automatically.</p></div></div>
+      <details class="technical-details"><summary>Show Capture Context response</summary><pre id="responseBox"></pre></details>
+    </section>
+  </main>
+
+  <script src="/rubydemo/assets/builder.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ruby: Setup Unified Checkout demo",
+      "type": "shell",
+      "command": "ruby",
+      "args": ["bin/setup"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ruby: Start HTTPS Unified Checkout demo (:9999)",
+      "type": "shell",
+      "command": "ruby",
+      "args": ["bin/https"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Ruby: Verify project files",
+      "type": "shell",
+      "command": "ruby",
+      "args": ["scripts/check_project.rb"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}
